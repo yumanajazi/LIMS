@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<div class="hero"><h2><b>Quality</b> meets<br>Validation &amp;<br>Automation</h2>
+<form method="post" class="center"><p style="font-size:20px">Who are You?</p><p class="mute">Please Login First</p>{{ csrf() }}
+<label class="fld"><input type="text" name="username" placeholder="Type your username" autocomplete="username" autofocus></label>
+<label class="fld"><input type="password" name="password" placeholder="Remember Password then type it" autocomplete="current-password"></label>
+<p><button class="btn">LOGIN</button></p><p><a href="/forgot">Forget Again?</a></p></form><div></div></div>
+<p class="center mute">Made by SRIOCSC<br><small>For RSH Wellness</small></p>{% endblock %}

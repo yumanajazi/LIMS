@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<h1>Hello, {{ me.full_name.split()[0] }}</h1>
+{% if not sig %}<p class="note err">You have no signature picture yet, so you cannot sign. <a href="/me">Upload it now</a>.</p>{% endif %}
+{% if me.role in ('qc_manager', 'microbiologist') %}<p><a class="btn" href="/observations">Observation counts (daily)</a></p>{% endif %}
+{% for c in cards if not c.d.log %}{% if loop.first %}<div class="tiles">{% endif %}<div class="tile"><h3>{{ c.d.title }}</h3><div class="mute">{% if c.d.sop %}SOP {{ c.d.sop }}{% endif %}</div>
+{% if me.role != 'unit' %}<p>{% if c.waiting %}<span class="pill wait">{{ c.waiting }} waiting for you</span>{% else %}<span class="pill">Nothing waiting</span>{% endif %}</p>{% endif %}
+<div class="acts"><a class="btn sm" href="/doc/{{ c.d.key }}">Open</a>{% if c.can_new %}<a class="btn sm red" href="/doc/{{ c.d.key }}/new">+ New</a><a class="btn sm ghost" href="/doc/{{ c.d.key }}/upload">Excel upload</a>{% endif %}<a class="btn sm ghost" href="/master/{{ c.d.key }}">Master data</a></div></div>{% if loop.last %}</div>{% endif %}{% endfor %}
+{% set logs = cards|selectattr('d.log')|list %}{% if logs %}<h2>SOP logbooks</h2><input type="text" placeholder="Type to find a logbook" style="max-width:320px;margin-bottom:10px" oninput="const q=this.value.toLowerCase();document.querySelectorAll('.lb').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q))">
+<div class="tablewrap"><table><tr><th>SOP</th><th>Logbook</th><th>Waiting for you</th><th></th></tr>{% for c in logs %}<tr class="lb"><td>SOP {{ c.d.sop }}</td><td><a href="/doc/{{ c.d.key }}">{{ c.d.title }}</a></td>
+<td>{% if c.waiting %}<span class="pill wait">{{ c.waiting }}</span>{% else %}—{% endif %}</td><td>{% if c.can_new %}<a class="btn sm red" href="/doc/{{ c.d.key }}/new">+ New</a>{% endif %}</td></tr>{% endfor %}</table></div>{% endif %}
+{% if not cards %}<p class="mute">No documents are available to your account yet.</p>{% endif %}{% endblock %}

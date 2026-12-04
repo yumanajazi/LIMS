@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "_f.html" import show %}{% block body %}<p><a href="/doc/{{ d.key }}">← back</a></p><h1>{{ st.label }}: {{ d.title }}</h1>
+<form method="post">{{ csrf() }}<div class="tablewrap"><table><tr><th><input type="checkbox" aria-label="select all" onclick="document.querySelectorAll('[name=pick]').forEach(c=>c.checked=this.checked)"> All</th><th>Ref</th><th>Unit</th>{% for f in fields %}<th class="act">{{ f.label.split(' (')[0] }}</th>{% endfor %}
+{% for f in cols %}<th>{{ f.label.split(' (')[0] }}</th>{% endfor %}</tr>
+{% for x in rows %}<tr><td><input type="checkbox" name="pick" value="{{ x.r.id }}" aria-label="select {{ x.r.ref_no }}"></td><td><a href="/rec/{{ x.r.id }}">{{ x.r.ref_no }}</a></td><td>{{ UNITS[x.r.unit].name }}</td>{% for f in fields %}<td><input type="{{ 'date' if f.type == 'date' else 'text' }}" name="{{ f.key }}__{{ x.r.id }}" value="{{ defaults[f.key] }}" aria-label="{{ f.label }}"></td>{% endfor %}
+{% for f in cols %}<td>{{ show(f, x.data.get(f.key, '')) }}</td>{% endfor %}
+</tr>
+{% else %}<tr><td colspan="40" class="mute">Nothing is waiting.</td></tr>{% endfor %}</table></div>
+{% if rows %}<div class="sign"><p><b>{{ st.sign }}:</b> {{ st.meaning }} This applies to every ticked row.</p>
+<div class="row"><input type="password" name="password" placeholder="Your password" style="width:240px"><label class="chk"><input type="checkbox" name="confirm" value="1"> I confirm and sign.</label><button class="btn">Sign ticked rows</button></div></div>{% endif %}</form>{% endblock %}

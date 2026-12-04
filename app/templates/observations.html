@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}<h1>Observation counts</h1><p class="mute">Saved readings cannot be edited or deleted. Add a new line for a re-test or re-sample.</p>
+<form method="post" class="block">{{ csrf() }}<div class="grid2">
+<label class="fld"><span>Sample from inward</span><select name="ref">{% for ref, s in src.items() %}<option value="{{ ref }}">{{ UNITS[s.rec.unit].name }}: {{ s.name }}</option>{% endfor %}</select></label>
+<label class="fld"><span>Reading date</span><input type="date" name="obs_date" value="{{ today }}"></label>
+<label class="fld"><span>Type</span><select name="kind">{% for k in KINDS %}<option>{{ k }}</option>{% endfor %}</select></label>
+<label class="fld"><span>TBC / TVC count</span><input type="text" name="tbc"></label><label class="fld"><span>TYMC count (not for water)</span><input type="text" name="tymc"></label>
+<label class="fld"><span>Reason (re-test / re-sample)</span><input type="text" name="reason"></label></div><button class="btn">Save reading</button></form>
+<form method="get" class="row"><select name="unit" style="width:220px" onchange="this.form.submit()"><option value="">All units</option>{% for k, v in UNITS.items() %}<option value="{{ k }}" {{ 'selected' if unit == k }}>{{ v.name }}</option>{% endfor %}</select></form>
+<div class="tablewrap"><table><tr><th>Unit</th><th>Sample</th><th>Reading date</th><th>Type</th><th>TBC / TVC</th><th>TYMC</th><th>Limit</th><th>Reason</th><th>By / entered on</th></tr>
+{% for x in rows %}<tr><td><b>{{ UNITS[x.s.rec.unit].name }}</b></td><td><a href="/rec/{{ x.s.rec.id }}">{{ x.s.name }}</a></td><td>{{ x.o.obs_date|dmy }}</td><td>{{ x.o.kind }}</td><td>{{ x.o.tbc }}</td><td>{{ x.o.tymc }}</td>
+<td>{% if x.high %}<span class="pill wait">Above limit</span>{% else %}Within{% endif %}</td><td>{{ x.o.reason }}</td><td>{{ x.o.by_user }} · {{ x.o.at|dmy }}</td></tr>{% else %}<tr><td colspan="9" class="mute">No readings yet.</td></tr>{% endfor %}</table></div>{% endblock %}

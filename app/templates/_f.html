@@ -1,0 +1,19 @@
+{% macro fld(f, val, options=None) %}
+<label class="fld"><span>{{ f.label }}{% if f.required %} <b class="req">*</b>{% endif %}{% if f.spec %} (limit {{ f.spec }}){% endif %}</span>
+{%- if f.type == 'select' %}<select name="{{ f.key }}"><option value=""></option>{% for o in f.options %}<option value="{{ o }}" {{ 'selected' if val == o }}>{{ o }}</option>{% endfor %}</select>
+{%- elif f.type == 'link' %}<select name="{{ f.key }}"><option value=""></option>{% for ref, text in (options or {}).get(f.key, []) %}<option value="{{ ref }}" {{ 'selected' if val == ref }}>{{ ref }} — {{ text }}</option>{% endfor %}</select>
+{%- elif f.type == 'textarea' %}<textarea name="{{ f.key }}" rows="2" maxlength="1000">{{ val }}</textarea>
+{%- elif f.type == 'date' %}<input type="date" name="{{ f.key }}" value="{{ val }}">
+{%- elif f.type == 'number' %}<input type="number" step="any" min="0" name="{{ f.key }}" value="{{ val }}">
+{%- else %}<input type="text" name="{{ f.key }}" value="{{ val }}" maxlength="1000">{% endif %}</label>
+{% endmacro %}
+{% macro show(f, val) %}{{ val|dmy if f.type == 'date' else val }}{% endmacro %}
+{% macro signbox(st, my_sig) %}
+<div class="sign">
+  <p><b>{{ st.sign }}:</b> {{ st.meaning }}</p>
+  {% if not my_sig %}<p class="note err">You have no signature picture yet. <a href="/me">Upload it</a> first, then sign.</p>{% endif %}
+  <div class="row"><input type="password" name="password" placeholder="Your password (e-signature)" autocomplete="current-password" style="width:260px">
+  <label class="chk"><input type="checkbox" name="confirm" value="1"> I confirm the above and sign.</label>
+  <button class="btn" name="action" value="sign">Sign &amp; submit</button><button class="btn ghost" name="action" value="draft">Save draft</button></div>
+</div>
+{% endmacro %}
