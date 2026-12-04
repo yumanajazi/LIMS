@@ -1,6 +1,0 @@
-{% extends "base.html" %}{% block body %}<h1>Administrator</h1><div class="tiles">
-<div class="tile"><div class="ic">👥</div><h3>Users &amp; unit access</h3>{% if open_resets %}<p><span class="pill wait">{{ open_resets }} help request(s)</span></p>{% endif %}<div class="acts"><a class="btn sm" href="/admin/users">Open</a></div></div>
-<div class="tile"><div class="ic">🔐</div><h3>Who can do what</h3><p class="mute">Permission matrix for every document and stage.</p><div class="acts"><a class="btn sm" href="/admin/matrix">Open</a></div></div>
-<div class="tile"><div class="ic">🧩</div><h3>Document types</h3><p class="mute">Add a new annexure or log, hide an old one.</p><div class="acts"><a class="btn sm" href="/admin/types">Open</a></div></div>
-<div class="tile"><div class="ic">🔢</div><h3>A.R. numbers</h3><p class="mute">Continue your current numbering per unit.</p><div class="acts"><a class="btn sm" href="/admin/counters">Open</a></div></div>
-<div class="tile"><div class="ic">📜</div><h3>Audit trail</h3><div class="acts"><a class="btn sm" href="/audit">Open</a></div></div></div>{% endblock %}

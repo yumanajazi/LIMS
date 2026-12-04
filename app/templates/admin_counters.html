@@ -1,4 +1,0 @@
-{% extends "base.html" %}{% block body %}<h1>A.R. numbers</h1>
-<p class="mute">Each unit has one continuous serial that never resets. If you are already at, say, serial 128 in your Excel sheet, set 128 here so the next A.R. number is 0129. Numbers can only go up.</p>
-<div class="tablewrap"><table><tr><th>Unit</th><th>Prefix</th><th>Last serial issued</th><th>Set last serial to</th></tr>
-{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.prefix }}</td><td>{{ r.last }}</td><td><form method="post" class="row">{{ csrf() }}<input type="hidden" name="unit" value="{{ r.unit }}"><input type="number" name="last" min="{{ r.last }}" style="width:150px" value="{{ r.last }}"><button class="btn sm">Set</button></form></td></tr>{% endfor %}</table></div>{% endblock %}

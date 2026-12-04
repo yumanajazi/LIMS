@@ -1,4 +1,0 @@
-{% extends "base.html" %}{% block body %}<h1>SOP library</h1><p class="mute">Index of SOPs. Documents already built are linked; the rest are added by the Administrator when needed.</p>
-<div class="tablewrap"><table><tr><th>No.</th><th>SOP</th><th>Document no.</th><th>Documents in the system</th></tr>
-{% for r in rows %}<tr><td>{{ r.no }}</td><td class="wrap">{{ r.title }}</td><td>{{ r.doc_no or '—' }}</td>
-<td>{% for d in types.get(r.no, []) %}<a href="/doc/{{ d.key }}">{{ d.title }}</a> {% else %}<span class="mute">not built yet</span>{% endfor %}</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,9 +1,0 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{{ rec.ref_no }}</title><style>
-body{font:13px/1.45 Arial,sans-serif;max-width:800px;margin:20px auto;padding:0 16px;color:#000;background:#fff}table{width:100%;border-collapse:collapse;margin:8px 0 14px}
-td,th{border:1px solid #000;padding:5px 8px;text-align:left;vertical-align:top}h1,h2{text-align:center;margin:4px 0}h1{font-size:17px}h2{font-size:14px}img{max-height:45px}@media print{button{display:none}}</style></head><body>
-<button onclick="print()">Print / Save as PDF</button><h1>RSH WELLNESS PRIVATE LIMITED</h1><div style="text-align:center">{{ UNITS[rec.unit].title }}</div>
-<table><tr><th>Title</th><td>{{ d.title }}</td><th>Document no.</th><td>{{ d.doc_no }}</td></tr><tr><th>Record</th><td>{{ rec.ref_no }}</td><th>A.R. No.</th><td>{{ rec.ar_no or '—' }}</td></tr></table>
-{% if not rec.locked %}<h2>PROVISIONAL: not yet completed</h2>{% endif %}
-{% for s in d.stages if sigs.get(s.key) %}<table><tr><th colspan="2">{{ s.label }}</th></tr>{% for f in d.fields if f.stage == s.key and data.get(f.key) %}<tr><td style="width:45%">{{ f.label }}</td><td>{{ data[f.key]|dmy if f.type == 'date' else data[f.key] }}</td></tr>{% endfor %}
-<tr><td><b>{{ s.sign }}:</b> {{ sigs[s.key].full_name }}<br>{{ sigs[s.key].signed_at|dmy }}</td><td>{% if sigs[s.key].sig_file %}<img src="/sig/{{ sigs[s.key].sig_file }}" alt="signature">{% endif %}</td></tr></table>{% endfor %}
-{% if amendments %}<table><tr><th>Amendments through developer access</th></tr>{% for h in amendments %}<tr><td>{{ h.ts|dmy }}: {{ h.detail }}</td></tr>{% endfor %}</table>{% endif %}</body></html>

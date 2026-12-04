@@ -1,3 +1,0 @@
-{% extends "base.html" %}{% block body %}<p><a href="/x/{{ token }}/data">← all data</a></p><h1>Stored data (view only)</h1>
-<div class="row">{% for n in names %}<a class="btn sm {{ '' if n == name else 'ghost' }}" href="?t={{ n }}">{{ n }}</a>{% endfor %}</div><p class="mute">Latest 500 rows.</p>
-<div class="tablewrap"><table><tr>{% for c in cols %}<th>{{ c }}</th>{% endfor %}</tr>{% for r in rows %}<tr>{% for v in r %}<td>{{ v|string|truncate(120) }}</td>{% endfor %}</tr>{% endfor %}</table></div>{% endblock %}

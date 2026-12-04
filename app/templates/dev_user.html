@@ -1,6 +1,0 @@
-{% extends "base.html" %}{% block body %}<p><a href="/x/{{ token }}/data">← all data</a></p><h1>User: {{ u.username }}</h1><form method="post" class="block">{{ csrf() }}<div class="grid2">
-<label class="fld"><span>Username</span><input type="text" name="username" value="{{ u.username }}"></label><label class="fld"><span>Full name</span><input type="text" name="full_name" value="{{ u.full_name }}"></label>
-<label class="fld"><span>Role</span><select name="role">{% for k, v in ROLES.items() %}<option value="{{ k }}" {{ 'selected' if u.role == k }}>{{ v }}</option>{% endfor %}</select></label>
-<label class="fld"><span>Unit (Unit users)</span><select name="unit"><option value=""></option>{% for k, v in UNITS.items() %}<option value="{{ k }}" {{ 'selected' if u.unit == k }}>{{ v.name }}</option>{% endfor %}</select></label>
-<label class="fld"><span>New temporary password (leave empty to keep)</span><input type="text" name="password"></label></div>
-<label class="chk"><input type="checkbox" name="active" value="1" {{ 'checked' if u.active }}> Active</label><label class="fld"><span>Reason for this change (required, auditors can read it)</span><input type="text" name="reason" minlength="10" required></label><button class="btn">Save</button></form>{% endblock %}

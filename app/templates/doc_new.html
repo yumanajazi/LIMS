@@ -1,6 +1,0 @@
-{% extends "base.html" %}{% from "_f.html" import fld, signbox %}{% block body %}<h1>New: {{ d.title }}</h1>
-<form method="post">{{ csrf() }}
-{% if units|length > 1 %}<label class="fld"><span>Unit</span><select name="unit">{% for u in units %}<option value="{{ u }}" {{ 'selected' if u == unit }}>{{ UNITS[u].name }}</option>{% endfor %}</select></label>
-{% else %}<input type="hidden" name="unit" value="{{ units[0] }}">{% endif %}
-<h2>{{ st.label }}</h2><div class="grid2">{% for f in d.fields if f.stage == st.key and not f.computed %}{{ fld(f, values.get(f.key, ''), options) }}{% endfor %}</div>
-{{ signbox(st, my_sig) }}</form>{% endblock %}
