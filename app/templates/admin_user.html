@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>{{ u.username }}</h1><p><a href="/admin/users">← all users</a></p>
+<form method="post">{{ csrf() }}<input type="hidden" name="act" value="save"><div class="grid2">
+<label class="fld"><span>Full name</span><input type="text" name="full_name" value="{{ u.full_name }}"></label>
+<label class="fld"><span>Role</span><select name="role">{% for k, v in ROLES.items() %}<option value="{{ k }}" {{ 'selected' if u.role == k }}>{{ v }}</option>{% endfor %}</select></label>
+<label class="fld"><span>Unit (Unit users)</span><select name="unit"><option value=""></option>{% for k, v in UNITS.items() %}<option value="{{ k }}" {{ 'selected' if u.unit == k }}>{{ v.name }}</option>{% endfor %}</select></label></div>
+<p>Also allow this user to see (Unit users only; staff already see all):</p><div class="row">{% for k, v in UNITS.items() %}<label class="chk"><input type="checkbox" name="extra" value="{{ k }}" {{ 'checked' if k in extra }}> {{ v.name }}</label>{% endfor %}</div>
+<label class="chk"><input type="checkbox" name="active" value="1" {{ 'checked' if u.active }}> Account active</label><button class="btn">Save</button></form>
+<h2>Set a temporary password</h2><form method="post" style="max-width:380px">{{ csrf() }}<input type="hidden" name="act" value="password"><label class="fld"><span>New temporary password</span><input type="text" name="password"></label><button class="btn ghost">Set and force change</button></form>{% endblock %}

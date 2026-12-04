@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Document types</h1>
+<div class="tablewrap"><table><tr><th>Document</th><th>SOP</th><th>Stages</th><th>Status</th><th></th></tr>
+{% for d in types %}<tr><td>{{ d.icon }} {{ d.title }}</td><td class="wrap">{{ d.sop or '—' }}{% if d.sop in sops %} · {{ sops[d.sop][:40] }}{% endif %}</td><td class="wrap">{{ d.stages|map(attribute='label')|join(' → ') }}</td><td>{{ 'Active' if d._active else 'Hidden' }}</td>
+<td><form method="post">{{ csrf() }}<input type="hidden" name="act" value="toggle"><input type="hidden" name="key" value="{{ d.key }}"><button class="btn sm ghost">{{ 'Hide' if d._active else 'Show' }}</button></form></td></tr>{% endfor %}</table></div>
+<p class="mute">Documents are hidden, never deleted. Removing one for good is a Developer-only action.</p>
+<h2>Add a new document type</h2><p class="mute">Paste a definition (fields + stages). The example below is a daily log. Existing types cannot be edited yet.</p>
+<form method="post">{{ csrf() }}<input type="hidden" name="act" value="add"><label class="fld"><textarea name="definition" rows="18" style="font-family:ui-monospace,Consolas,monospace;font-size:13px">{{ text }}</textarea></label><button class="btn">Validate &amp; add</button></form>{% endblock %}

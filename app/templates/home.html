@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}<h1>Hello, {{ me.full_name.split()[0] }}</h1>
+{% if not sig %}<p class="note err">You have no signature picture yet, so you cannot sign. <a href="/me">Upload it now</a>.</p>{% endif %}
+{% set main_keys = ['water_sampling','water_analysis','media_prep','env_mon','temp_rh','autoclave_use','balance_daily','ph_cal','media_receipt'] %}
+{% set next_keys = ['sterility','gpt','subculture','suspension','strain_receipt','rm_sampling','swab_request','disinfectant','clean_daily','binc_temp','bod_temp','laf_use','decon','glove_dab','contact_plate'] %}
+<div class="tiles big-row">
+{% for c in cards if not c.d.log %}<div class="tile hero-tile"><div class="mute">{% if c.d.sop %}SOP {{ c.d.sop }}{% endif %}</div><h3>{{ c.d.title }}</h3>
+{% if me.role != 'unit' %}<p>{% if c.waiting %}<span class="pill wait">{{ c.waiting }} waiting for you</span>{% else %}<span class="pill">Nothing waiting</span>{% endif %}</p>{% endif %}
+<div class="acts"><a class="btn" href="/doc/{{ c.d.key }}">Open</a>{% if c.can_new %}<a class="btn red" href="/doc/{{ c.d.key }}/new">+ New</a><a class="btn ghost" href="/doc/{{ c.d.key }}/upload">Excel upload</a>{% endif %}<a class="btn ghost" href="/master/{{ c.d.key }}">Master data</a></div></div>{% endfor %}
+{% if coa_units %}<a class="tile link" href="/coa"><h3>COA</h3><div class="mute">Certificates of Analysis</div></a>{% endif %}
+{% if me.role in ('qc_manager', 'microbiologist') %}<a class="tile link" href="/observations"><h3>Observation counts</h3><div class="mute">Daily readings</div></a>{% endif %}</div>
+{% set logs = cards|selectattr('d.log')|list %}{% if logs %}
+<input type="text" placeholder="Type to find a logbook" style="max-width:320px;margin:14px 0 0" oninput="const q=this.value.toLowerCase();document.querySelectorAll('.lb').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q));if(q)document.querySelectorAll('details.more').forEach(d=>d.open=true)">
+{% macro block(c, small) %}<div class="tile lb {{ 'small' if small }}"><a class="cover" href="/doc/{{ c.d.key }}"><span class="mute">SOP {{ c.d.sop }}</span><b>{{ c.d.title }}</b></a><div class="acts">{% if c.waiting %}<span class="pill wait">{{ c.waiting }} waiting</span>{% endif %}{% if c.can_new %}<a class="btn sm red" href="/doc/{{ c.d.key }}/new">+ New</a>{% endif %}</div></div>{% endmacro %}
+<h2>Daily work</h2><div class="tiles mid-row">{% for k in main_keys %}{% for c in logs if c.d.key == k %}{{ block(c, false) }}{% endfor %}{% endfor %}</div>
+<h2>Regular</h2><div class="tiles small-row">{% for k in next_keys %}{% for c in logs if c.d.key == k %}{{ block(c, true) }}{% endfor %}{% endfor %}</div>
+<details class="more"><summary>Other logbooks</summary><div class="tiles small-row">{% for c in logs if c.d.key not in main_keys and c.d.key not in next_keys %}{{ block(c, true) }}{% endfor %}</div></details>{% endif %}
+{% if not cards %}<p class="mute">No documents are available to your account yet.</p>{% endif %}{% endblock %}

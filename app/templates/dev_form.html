@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<p><a href="/x/{{ token }}/data">← all data</a></p><h1>Form: {{ key }}</h1><form method="post">{{ csrf() }}<textarea name="definition" rows="24" style="font-family:monospace">{{ text }}</textarea>
+<label class="chk"><input type="checkbox" name="active" value="1" {{ 'checked' if active }}> Shown to users</label><label class="fld"><span>Reason for this change (required, auditors can read it)</span><input type="text" name="reason" minlength="10" required></label><button class="btn">Save form</button></form>{% endblock %}

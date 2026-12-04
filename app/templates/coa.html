@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h1>Certificates of Analysis</h1><p class="mute">Shown from the COA application. View and download only.</p>
+{% if units|length > 1 %}<div class="tabs">{% for u in units %}<a class="{{ 'on' if u == unit }}" href="/coa?unit={{ u }}">{{ UNITS[u].name }}</a>{% endfor %}</div>{% endif %}
+{% if problem %}<p class="note err">{{ problem }}</p>{% else %}<form method="get" class="row"><input type="hidden" name="unit" value="{{ unit }}"><input type="text" name="q" value="{{ q }}" placeholder="Search product, batch, A.R." style="max-width:300px"><button class="btn sm ghost">Search</button></form>
+<div class="tablewrap"><table><tr><th>Unit</th><th>A.R. No.</th><th>Product</th><th>Batch</th><th>Date</th><th>Status</th><th>COA</th></tr>
+{% for x in items %}<tr><td><b>{{ UNITS[unit].name }}</b></td><td>{{ x.ar_no }}</td><td>{{ x.product }}</td><td>{{ x.batch_no }}</td><td>{{ x.date|dmy }}</td><td>{{ x.status }}</td><td><a data-download href="/coa/{{ unit }}/{{ x.id }}.pdf">Download PDF</a></td></tr>
+{% else %}<tr><td colspan="7" class="mute">No COA found.</td></tr>{% endfor %}</table></div>{% endif %}{% endblock %}

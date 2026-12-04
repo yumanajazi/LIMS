@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>Who can do what</h1>
+<p class="mute">Tick what each role may do. A stage permission means: may fill that stage and sign it. Unit users only ever see their own unit, whatever is ticked.</p>
+<form method="post">{{ csrf() }}{% for b in blocks %}<h2>{{ b.title }}</h2><div class="tablewrap"><table class="matrix"><tr><th>Role</th>{% for a, l in b.cols %}<th>{{ l }}</th>{% endfor %}</tr>
+{% for role, rl in ROLES.items() %}<tr><td>{{ rl }}</td>{% for a, l in b.cols %}<td><input type="checkbox" name="p|{{ b.res }}|{{ role }}|{{ a }}" value="1" {{ 'checked' if (role, b.res, a) in allowed }} {{ 'disabled' if role == 'administrator' and b.res == 'system' and a == 'audit' }}></td>{% endfor %}</tr>{% endfor %}</table></div>{% endfor %}
+<p><button class="btn">Save changes</button></p></form>{% endblock %}

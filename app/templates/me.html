@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_f.html" import fld %}{% block body %}<h1>My account</h1>
+<p>{{ me.full_name }} · {{ ROLES[me.role] }}{% if me.unit %} · {{ UNITS[me.unit].name }}{% endif %}</p>
+{% if me.must_change %}<p class="note err">Please set your own password before you continue.</p>{% endif %}
+<div class="grid2"><form method="post"><h2>Change password</h2>{{ csrf() }}<input type="hidden" name="act" value="password">
+<label class="fld"><span>Current password</span><input type="password" name="current" autocomplete="current-password"></label>
+<label class="fld"><span>New password (8+ characters, letters and a digit)</span><input type="password" name="new" autocomplete="new-password"></label>
+<label class="fld"><span>New password again</span><input type="password" name="again" autocomplete="new-password"></label><button class="btn">Change password</button></form>
+<form method="post" enctype="multipart/form-data"><h2>My signature picture</h2>{{ csrf() }}<input type="hidden" name="act" value="signature">
+{% if sig %}<p>Current signature (placed on documents you sign):</p><p><img src="/sig/{{ sig.file }}" alt="your signature" style="max-height:70px;background:#fff;border-radius:8px;padding:4px"></p>
+<p class="mute">Uploaded {{ sig.uploaded_at|dmy }}. Earlier pictures are kept on record.</p>{% else %}<p class="note err">You have not uploaded a signature yet. You cannot sign documents without it.</p>{% endif %}
+<label class="fld"><span>Choose a PNG or JPEG picture of your signature (dark ink on white works best)</span><input type="file" name="sig" accept="image/png,image/jpeg"></label><button class="btn">Save signature</button></form></div>{% endblock %}

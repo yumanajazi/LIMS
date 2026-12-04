@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<div style="max-width:460px;margin:0 auto"><h1>Need help signing in?</h1>
+<p class="mute">Tell us who you are. The Administrator will set a temporary password and give it to you in person.</p>
+<form method="post">{{ csrf() }}<label class="fld"><span>I forgot my</span><select name="kind"><option value="password">Password</option><option value="username">Username</option></select></label>
+<label class="fld"><span>Your username or full name</span><input type="text" name="who" maxlength="80"></label>
+<label class="fld"><span>Anything we should know (optional)</span><input type="text" name="note" maxlength="300"></label>
+<button class="btn">Send request</button></form></div>{% endblock %}

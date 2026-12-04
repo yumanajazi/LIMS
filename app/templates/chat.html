@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}<div class="chat"><aside><h2>Task groups</h2>
+{% for x in mine %}<a class="grp {{ 'on' if gr and gr.id == x.id }}" href="/chat/{{ x.id }}"># {{ x.name }}{% if x.unread and not (gr and gr.id == x.id) %}<span class="badge">{{ x.unread }}</span>{% endif %}</a>{% else %}<p class="mute">You are not in any group.</p>{% endfor %}
+{% if may_create %}<form method="post" action="/chat">{{ csrf() }}<input type="text" name="name" placeholder="New group name"><button class="btn sm">Create group</button></form>{% endif %}</aside>
+<section>{% if not gr %}<p class="mute">Choose a group. For coordination only: results and decisions must be recorded in the forms.</p>{% else %}
+<div class="chathead"><h2># {{ gr.name }}</h2><span class="mute">{{ members|map(attribute='full_name')|join(', ') }}</span></div>
+<div id="msgs" data-feed="/chat/{{ gr.id }}/feed">{% include "chat_msgs.html" %}</div>
+<form id="send" method="post" enctype="multipart/form-data" data-noload>{{ csrf() }}<input type="hidden" name="act" value="send">
+<div class="row"><select data-insert aria-label="Mention a person"><option value="">@ Mention</option><option value="@all">Everyone</option>{% for u in members %}<option value="@{{ u.username }}">{{ u.full_name }}</option>{% endfor %}</select>
+<select data-insert aria-label="Link a record"><option value="">Link a record</option>{% for v, t in recs %}<option value="{{ v }}">{{ t }}</option>{% endfor %}</select>
+<select data-insert aria-label="Link a logbook"><option value="">Link a logbook</option>{% for k, t in books %}<option value="#{{ k }}">{{ t }}</option>{% endfor %}</select>
+<label class="btn sm ghost">📎 Attach<input type="file" name="file" hidden></label><span id="fname" class="mute"></span></div>
+<div class="compose"><textarea name="body" rows="2" placeholder="Message # {{ gr.name }}  (Enter to send, Shift+Enter for a new line)"></textarea><button class="btn">Send</button></div></form>
+{% if manager %}<details><summary>Manage group</summary><form method="post" class="row">{{ csrf() }}<select name="user" style="width:220px">{% for u in others %}<option value="{{ u.id }}">{{ u.full_name }}</option>{% endfor %}</select><button class="btn sm" name="act" value="add">Add person</button></form>
+<form method="post" class="row">{{ csrf() }}<select name="user" style="width:220px">{% for u in members %}<option value="{{ u.id }}">{{ u.full_name }}</option>{% endfor %}</select><button class="btn sm ghost" name="act" value="remove">Remove person</button></form>
+<form method="post" onsubmit="return confirm('Delete this group, its messages and files? This cannot be undone.')">{{ csrf() }}<button class="btn sm red" name="act" value="delete">Delete group</button></form></details>{% endif %}{% endif %}</section></div>{% endblock %}

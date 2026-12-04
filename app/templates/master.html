@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<div class="center"><h1 style="margin-bottom:0">{{ title }}{% if d.get('unit_scoped', True) %} — {{ UNITS[unit].name }}{% endif %}</h1><p class="mute">RSH WELLNESS PRIVATE LIMITED<br>{{ UNITS[unit].title }}</p></div>
+<div class="row" style="justify-content:space-between"><div class="tabs">{% for u in units %}<a class="{{ 'on' if u == unit }}" href="/master/{{ d.key }}/{{ u }}">{{ UNITS[u].name }}</a>{% endfor %}</div>
+<a class="btn sm ghost" href="/master/{{ d.key }}/{{ unit }}.xlsx">Download Excel</a></div>
+<p class="mute">Read-only. Rows fill in by themselves as each step is signed. Nobody can edit this page.</p>
+<div class="tablewrap" style="max-height:70vh;overflow:auto"><table><tr>{% if d.get('unit_scoped', True) %}<th>Unit</th>{% endif %}{% for l in labels %}<th>{{ l }}</th>{% endfor %}<th>Status</th><th></th></tr>
+{% for r in rows %}<tr>{% if d.get('unit_scoped', True) %}<td><b>{{ UNITS[unit].name }}</b></td>{% endif %}{% for c in r.cells %}<td>{{ c|dmy }}</td>{% endfor %}<td><span class="pill {{ 'done' if r.rec.locked else 'go' }}">{{ r.status }}</span></td><td><a href="/rec/{{ r.rec.id }}">Open</a></td></tr>
+{% else %}<tr><td colspan="{{ labels|length + 2 }}" class="mute">No entries yet.</td></tr>{% endfor %}</table></div>{% endblock %}

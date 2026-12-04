@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<p><a href="/x/{{ token }}/data">← all data</a></p><h1>Edit form: {{ d.title }}</h1>
+<form method="post">{{ csrf() }}<div class="grid2"><label class="fld"><span>Title</span><input type="text" name="title" value="{{ d.title }}"></label>
+<label class="fld"><span>Document number</span><input type="text" name="doc_no" value="{{ d.get('doc_no', '') }}"></label>
+<label class="fld"><span>SOP effective date</span><input type="text" name="effective" value="{{ d.get('effective', '') }}" placeholder="dd/mm/yyyy"></label></div>
+<div class="tablewrap"><table><tr><th>Order</th><th>Column name</th><th>Type</th><th>Step</th><th>Required</th><th>Choices (comma separated) / limits</th><th>Remove</th></tr>
+{% for f in d.fields %}<tr><td><input type="number" step="any" name="order__{{ f.key }}" value="{{ loop.index }}" style="width:80px"></td><td><input type="text" name="label__{{ f.key }}" value="{{ f.label }}" style="min-width:240px"></td><td>{{ f.type }}</td><td>{{ f.stage }}</td>
+<td>{% if not f.computed %}<input type="checkbox" name="req__{{ f.key }}" value="1" {{ 'checked' if f.required }}>{% endif %}</td>
+<td>{% if f.type == 'select' %}<input type="text" name="opt__{{ f.key }}" value="{{ f.options|join(', ') }}" style="min-width:260px">{% elif f.type == 'number' %}<input type="text" name="min__{{ f.key }}" value="{{ f.get('min', '') }}" placeholder="lowest" style="width:100px"> <input type="text" name="max__{{ f.key }}" value="{{ f.get('max', '') }}" placeholder="highest" style="width:100px">{% endif %}</td>
+<td>{% if f.key in used or f.computed %}<span class="mute">used by rules</span>{% else %}<input type="checkbox" name="del__{{ f.key }}" value="1">{% endif %}</td></tr>{% endfor %}</table></div>
+<h2>Add a column</h2><div class="row"><input type="text" name="new_label" placeholder="Column name" style="width:240px"><select name="new_type" style="width:160px">{% for k, v in TYPES.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+<select name="new_stage" style="width:220px">{% for s in d.stages %}<option value="{{ s.key }}">{{ s.label }}</option>{% endfor %}</select><input type="text" name="new_opt" placeholder="Choices, if a list" style="width:240px"><label class="chk"><input type="checkbox" name="new_req" value="1"> Required</label></div>
+<label class="chk"><input type="checkbox" name="active" value="1" {{ 'checked' if active }}> Shown to users</label>
+<label class="fld"><span>Reason for this change (required, auditors can read it)</span><input type="text" name="reason" minlength="10" required></label><button class="btn">Save form</button></form>{% endblock %}

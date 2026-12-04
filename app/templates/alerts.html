@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block body %}<h1>Your alerts</h1>{% for a in items %}<a class="alert" href="{{ a.link }}"><span class="badge">{{ a.n }}</span> {{ a.text }}</a>{% else %}<p class="mute">Nothing needs your attention.</p>{% endfor %}{% endblock %}
